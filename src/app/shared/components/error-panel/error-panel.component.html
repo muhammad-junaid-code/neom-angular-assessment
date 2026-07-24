@@ -1,0 +1,17 @@
+<mat-card appearance="outlined" class="error-panel" role="alert">
+  <div class="error-panel__icon-badge">
+    <mat-icon class="error-panel__icon" aria-hidden="true">error_outline</mat-icon>
+  </div>
+  <p class="error-panel__message">{{ message() }}</p>
+  <button
+    mat-flat-button
+    color="primary"
+    type="button"
+    class="error-panel__retry"
+    [attr.aria-label]="retryLabel()"
+    (click)="retry.emit()"
+  >
+    <mat-icon aria-hidden="true">refresh</mat-icon>
+    {{ retryLabel() }}
+  </button>
+</mat-card>
