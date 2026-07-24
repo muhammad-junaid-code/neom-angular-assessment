@@ -1,0 +1,15 @@
+<div class="products-page">
+  <h1 class="products-page__heading">Products</h1>
+  <p class="products-page__intro">
+    Each category loads independently. Slower categories keep rendering skeletons while faster ones
+    finish first, and a failed category never blocks the rest.
+  </p>
+
+  @for (category of categories; track category) {
+    <app-category-section
+      [title]="categoryLabels[category]"
+      [viewState]="viewModel()[category]"
+      (retry)="retry(category)"
+    />
+  }
+</div>

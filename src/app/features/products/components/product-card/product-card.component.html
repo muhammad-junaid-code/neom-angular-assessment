@@ -1,0 +1,20 @@
+<mat-card class="product-card" appearance="outlined">
+  <div
+    class="product-card__image"
+    [style.background-color]="product().imageColor"
+    role="img"
+    attr.aria-label="{{ product().name }} product image"
+  ></div>
+  <mat-card-content>
+    <h3 class="product-card__name">{{ product().name }}</h3>
+    <p class="product-card__description">{{ product().description | truncate: 70 }}</p>
+    <div class="product-card__meta">
+      <span class="product-card__rating" attr.aria-label="Rated {{ product().rating }} out of 5">
+        <mat-icon aria-hidden="true">star</mat-icon>
+        {{ product().rating }}
+        <span class="product-card__reviews">({{ product().reviewCount }})</span>
+      </span>
+      <span class="product-card__price">{{ product().price | currency }}</span>
+    </div>
+  </mat-card-content>
+</mat-card>

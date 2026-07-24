@@ -1,0 +1,17 @@
+.products-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.5rem;
+
+  &__heading {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin: 0 0 0.25rem;
+  }
+
+  &__intro {
+    color: var(--mat-sys-on-surface-variant, rgba(0, 0, 0, 0.6));
+    margin: 0 0 1.5rem;
+    max-width: 60ch;
+  }
+}

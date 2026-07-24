@@ -1,0 +1,31 @@
+<section class="category-section" [attr.aria-busy]="viewState().status === 'pending'">
+  <h2 class="category-section__title">{{ title() }}</h2>
+
+  @switch (viewState().status) {
+    @case ('pending') {
+      <div class="category-section__grid" aria-hidden="true">
+        @for (placeholder of skeletonPlaceholders; track placeholder) {
+          <div class="category-section__skeleton"></div>
+        }
+      </div>
+    }
+    @case ('error') {
+      <app-error-panel
+        [message]="viewState().message ?? 'Something went wrong.'"
+        retryLabel="Retry {{ title() }}"
+        (retry)="retry.emit()"
+      />
+    }
+    @case ('success') {
+      @if (viewState().products.length === 0) {
+        <app-empty-state title="No products found" message="This category has no items yet." />
+      } @else {
+        <div class="category-section__grid">
+          @for (product of viewState().products; track product.id) {
+            <app-product-card [product]="product" />
+          }
+        </div>
+      }
+    }
+  }
+</section>
