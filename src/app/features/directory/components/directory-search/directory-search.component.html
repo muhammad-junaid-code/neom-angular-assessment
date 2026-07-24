@@ -1,0 +1,68 @@
+<div class="directory-search">
+  <h1 class="directory-search__heading">Directory</h1>
+  <p class="directory-search__intro">
+    Search {{ recordCount | number }} people by name, email or department.
+  </p>
+
+  <mat-form-field appearance="outline" class="directory-search__field">
+    <mat-label>Search directory</mat-label>
+    <input
+      type="text"
+      matInput
+      [formControl]="searchControl"
+      [matAutocomplete]="auto"
+      placeholder="e.g. Sarah Johnson, Engineering"
+      autocomplete="off"
+      aria-describedby="directory-search-status"
+    />
+    <mat-icon matSuffix aria-hidden="true">search</mat-icon>
+  </mat-form-field>
+
+  <mat-autocomplete #auto="matAutocomplete" panelClass="directory-search-panel">
+    @if (filterOutcome(); as outcome) {
+      @if (outcome.status === 'results' && outcome.matches.length > 0) {
+        <cdk-virtual-scroll-viewport
+          [itemSize]="itemSize"
+          class="directory-search__viewport"
+          [style.height.px]="viewportHeight()"
+        >
+          <mat-option
+            *cdkVirtualFor="let record of outcome.matches; trackBy: trackByRecordId"
+            [value]="record.fullName"
+          >
+            <span class="directory-search__option-name">{{ record.fullName }}</span>
+            <span class="directory-search__option-meta"
+              >{{ record.department }} &middot; {{ record.email }}</span
+            >
+          </mat-option>
+        </cdk-virtual-scroll-viewport>
+      }
+    }
+  </mat-autocomplete>
+
+  <div class="directory-search__status" id="directory-search-status" aria-live="polite">
+    @if (filterOutcome(); as outcome) {
+      @switch (outcome.status) {
+        @case ('hint') {
+          <span>Type at least {{ outcome.minLength }} characters to search.</span>
+        }
+        @case ('results') {
+          @if (outcome.matches.length === 0) {
+            <app-empty-state
+              title="No matches"
+              message="Try a different name, email or department."
+            />
+          } @else {
+            <span>
+              {{ outcome.totalMatchCount }} match{{ outcome.totalMatchCount === 1 ? '' : 'es' }} in
+              {{ outcome.durationMs | number: '1.2-2' }} ms
+              @if (outcome.totalMatchCount > outcome.matches.length) {
+                &mdash; showing {{ outcome.matches.length }} of {{ outcome.totalMatchCount }}
+              }
+            </span>
+          }
+        }
+      }
+    }
+  </div>
+</div>
