@@ -1,0 +1,51 @@
+$breakpoints: (
+  sm: 600px,
+  md: 900px,
+  lg: 1200px,
+);
+
+:root {
+  --space-4xs: 0.15rem;
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-xl: 2.5rem;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 50%;
+
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
+
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.85rem;
+  --font-size-md: 0.9rem;
+  --font-size-base: 0.95rem;
+  --font-size-lg: 1rem;
+  --font-size-xl: 1.1rem;
+  --font-size-2xl: 1.5rem;
+
+  --icon-size-sm: 1.1rem;
+  --icon-size-md: 1rem;
+
+  --z-toolbar: 10;
+  --z-overlay: 1000;
+
+  --toolbar-height: 64px;
+  --directory-option-row-height: 56px;
+
+  --color-surface: var(--mat-sys-surface);
+  --color-on-surface: var(--mat-sys-on-surface);
+  --color-muted: var(--mat-sys-on-surface-variant);
+  --color-error: var(--mat-sys-error);
+
+  --color-rating-accent: #e0a838;
+  --color-toolbar-hover-overlay: rgb(255 255 255 / 12%);
+  --color-toolbar-active-overlay: rgb(255 255 255 / 18%);
+  --color-scrim: rgb(255 255 255 / 55%);
+  --color-skeleton-base: rgb(0 0 0 / 6%);
+  --color-skeleton-highlight: rgb(0 0 0 / 10%);
+}

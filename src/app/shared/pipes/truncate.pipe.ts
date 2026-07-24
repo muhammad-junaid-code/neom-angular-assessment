@@ -10,6 +10,9 @@ export class TruncatePipe implements PipeTransform {
     if (value.length <= maxLength) {
       return value;
     }
-    return `${value.slice(0, maxLength).trimEnd()}…`;
+    const sliced = value.slice(0, maxLength);
+    const lastSpaceIndex = sliced.lastIndexOf(' ');
+    const atWordBoundary = lastSpaceIndex > 0 ? sliced.slice(0, lastSpaceIndex) : sliced;
+    return `${atWordBoundary.trimEnd()}…`;
   }
 }

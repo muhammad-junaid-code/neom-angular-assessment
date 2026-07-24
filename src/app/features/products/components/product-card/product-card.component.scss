@@ -2,22 +2,30 @@
   display: flex;
   flex-direction: column;
   height: 100%;
+  transition:
+    box-shadow 0.15s ease,
+    transform 0.15s ease;
+
+  &:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+  }
 
   &__image {
     height: 120px;
-    border-radius: 4px 4px 0 0;
+    border-radius: var(--radius-sm) var(--radius-sm) 0 0;
   }
 
   &__name {
-    font-size: 0.95rem;
+    font-size: var(--font-size-base);
     font-weight: 600;
-    margin: 0.75rem 0 0.25rem;
+    margin: var(--space-xs) 0 var(--space-3xs);
   }
 
   &__description {
-    font-size: 0.8rem;
-    color: var(--mat-sys-on-surface-variant, rgba(0, 0, 0, 0.6));
-    margin: 0 0 0.75rem;
+    font-size: var(--font-size-sm);
+    color: var(--color-muted);
+    margin: 0 0 var(--space-xs);
     min-height: 2.4em;
   }
 
@@ -25,24 +33,24 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    font-size: 0.85rem;
+    font-size: var(--font-size-sm);
   }
 
   &__rating {
     display: inline-flex;
     align-items: center;
-    gap: 0.15rem;
+    gap: var(--space-4xs);
 
     mat-icon {
-      font-size: 1rem;
-      height: 1rem;
-      width: 1rem;
-      color: #e0a838;
+      font-size: var(--icon-size-md);
+      height: var(--icon-size-md);
+      width: var(--icon-size-md);
+      color: var(--color-rating-accent);
     }
   }
 
   &__reviews {
-    color: var(--mat-sys-on-surface-variant, rgba(0, 0, 0, 0.5));
+    color: var(--color-muted);
   }
 
   &__price {

@@ -1,35 +1,53 @@
+@use 'mixins';
+
 .app-toolbar {
   position: sticky;
   top: 0;
-  z-index: 10;
+  z-index: var(--z-toolbar);
   display: flex;
-  gap: 1.5rem;
+  align-items: center;
+  gap: var(--space-md);
+
+  @include mixins.respond-down(sm) {
+    gap: var(--space-2xs);
+  }
 
   &__brand {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: var(--space-2xs);
     font-weight: 600;
     letter-spacing: 0.02em;
   }
 
+  &__brand-text {
+    @include mixins.respond-down(sm) {
+      display: none;
+    }
+  }
+
   &__nav {
     display: flex;
-    gap: 0.25rem;
+    gap: var(--space-3xs);
   }
 
   &__link {
     color: inherit;
     text-decoration: none;
-    padding: 0.4rem 0.75rem;
-    border-radius: 8px;
+    padding: var(--space-2xs) var(--space-xs);
+    border-radius: var(--radius-md);
     opacity: 0.85;
-    font-size: 0.9rem;
+    font-size: var(--font-size-md);
+    white-space: nowrap;
+
+    @include mixins.respond-down(sm) {
+      padding: var(--space-2xs) var(--space-2xs);
+    }
 
     &:hover,
     &:focus-visible {
       opacity: 1;
-      background: rgba(255, 255, 255, 0.12);
+      background: var(--color-toolbar-hover-overlay);
     }
 
     &:focus-visible {
@@ -39,12 +57,12 @@
 
     &--active {
       opacity: 1;
-      background: rgba(255, 255, 255, 0.18);
+      background: var(--color-toolbar-active-overlay);
       font-weight: 600;
     }
   }
 }
 
 .app-main {
-  min-height: calc(100vh - 64px);
+  min-height: calc(100vh - var(--toolbar-height));
 }

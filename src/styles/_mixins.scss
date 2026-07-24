@@ -1,0 +1,52 @@
+@use 'sass:map';
+@use 'tokens';
+
+@mixin respond-up($breakpoint) {
+  @media (min-width: map.get(tokens.$breakpoints, $breakpoint)) {
+    @content;
+  }
+}
+
+@mixin respond-down($breakpoint) {
+  @media (max-width: map.get(tokens.$breakpoints, $breakpoint) - 1px) {
+    @content;
+  }
+}
+
+@mixin icon-badge($tint-color) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-full);
+  background: color-mix(in srgb, $tint-color 12%, transparent);
+}
+
+@mixin page-heading {
+  font-size: var(--font-size-2xl);
+  font-weight: 600;
+  margin: 0 0 var(--space-3xs);
+}
+
+@mixin section-heading {
+  font-size: var(--font-size-xl);
+  font-weight: 600;
+  margin: 0 0 var(--space-sm);
+}
+
+@mixin page-intro {
+  color: var(--color-muted);
+  margin: 0 0 var(--space-md);
+}
+
+@mixin muted-status-text {
+  font-size: var(--font-size-sm);
+  color: var(--color-muted);
+}
+
+@mixin truncate-line {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}

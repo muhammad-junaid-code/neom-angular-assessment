@@ -1,7 +1,9 @@
-<div class="empty-state" role="status">
-  <mat-icon class="empty-state__icon" aria-hidden="true">{{ icon() }}</mat-icon>
+<mat-card appearance="outlined" class="empty-state" role="status">
+  <div class="empty-state__icon-badge">
+    <mat-icon class="empty-state__icon" aria-hidden="true">{{ icon() }}</mat-icon>
+  </div>
   <p class="empty-state__title">{{ title() }}</p>
   @if (message()) {
     <p class="empty-state__message">{{ message() }}</p>
   }
-</div>
+</mat-card>

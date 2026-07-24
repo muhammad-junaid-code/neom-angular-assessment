@@ -1,4 +1,5 @@
 @use '@angular/material' as mat;
+@use 'styles/tokens';
 
 html {
   height: 100%;
@@ -17,8 +18,8 @@ html {
 
 body {
   color-scheme: light;
-  background-color: var(--mat-sys-surface);
-  color: var(--mat-sys-on-surface);
+  background-color: var(--color-surface);
+  color: var(--color-on-surface);
   font: var(--mat-sys-body-medium);
   margin: 0;
   height: 100%;
@@ -26,7 +27,7 @@ body {
 
 .directory-search-panel {
   .mat-mdc-option {
-    height: 56px;
+    height: var(--directory-option-row-height);
     line-height: 1.25;
   }
 }
