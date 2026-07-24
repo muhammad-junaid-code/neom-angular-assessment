@@ -19,12 +19,24 @@
     @case ('success') {
       @if (viewState().products.length === 0) {
         <app-empty-state title="No products found" message="This category has no items yet." />
+      } @else if (filteredProducts().length === 0) {
+        <app-empty-state title="No matches" [message]="noMatchMessage()" />
       } @else {
         <div class="category-section__grid">
-          @for (product of viewState().products; track product.id) {
+          @for (product of pagedProducts(); track product.id) {
             <app-product-card [product]="product" />
           }
         </div>
+        <mat-paginator
+          class="category-section__paginator"
+          [length]="filteredProducts().length"
+          [pageSize]="pageSize"
+          [pageIndex]="currentPageIndex()"
+          [hidePageSize]="true"
+          [showFirstLastButtons]="true"
+          [attr.aria-label]="'Page navigation for ' + title()"
+          (page)="onPageChange($event)"
+        />
       }
     }
   }

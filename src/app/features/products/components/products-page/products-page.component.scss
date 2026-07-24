@@ -17,4 +17,15 @@
     @include mixins.page-intro;
     max-width: 60ch;
   }
+
+  &__search-field {
+    width: 100%;
+    max-width: 28rem;
+  }
+
+  &__search-summary {
+    @include mixins.muted-status-text;
+    min-height: var(--space-sm);
+    margin: calc(var(--space-2xs) * -1) 0 var(--space-md);
+  }
 }

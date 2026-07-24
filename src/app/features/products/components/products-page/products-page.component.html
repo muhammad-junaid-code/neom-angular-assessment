@@ -5,10 +5,34 @@
     finish first, and a failed category never blocks the rest.
   </p>
 
+  <mat-form-field appearance="outline" class="products-page__search-field">
+    <mat-label>Search products</mat-label>
+    <input
+      type="text"
+      matInput
+      [formControl]="searchControl"
+      placeholder="e.g. wireless, jacket, ceramic"
+      autocomplete="off"
+      aria-describedby="products-page-search-summary"
+    />
+    <mat-icon matSuffix aria-hidden="true">search</mat-icon>
+  </mat-form-field>
+
+  <div class="products-page__search-summary" id="products-page-search-summary" aria-live="polite">
+    @if (searchSummary(); as summary) {
+      <span>
+        {{ summary.matched }} product{{ summary.matched === 1 ? '' : 's' }} match "{{
+          summary.query
+        }}".
+      </span>
+    }
+  </div>
+
   @for (category of categories; track category) {
     <app-category-section
       [title]="categoryLabels[category]"
       [viewState]="viewModel()[category]"
+      [searchQuery]="searchQuery()"
       (retry)="retry(category)"
     />
   }

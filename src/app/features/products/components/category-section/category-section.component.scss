@@ -25,6 +25,11 @@
     background-size: 400% 100%;
     animation: shimmer 1.4s ease infinite;
   }
+
+  &__paginator {
+    margin-top: var(--space-xs);
+    background: transparent;
+  }
 }
 
 @keyframes shimmer {
